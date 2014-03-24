@@ -1,6 +1,6 @@
 # 1. Description
 
-The *Toolbox* widget displays a list of icons representing tools. Clicking on an icon selects a tool. The toolbox fills the bounding box and displays icons on as many lines and columns as necessary.
+The **Toolbox** widget displays a list of icons representing tools. Clicking on an icon selects a tool. The toolbox fills the bounding box and displays icons on as many lines and columns as necessary.
 
 # 2. Visual Design
 
@@ -16,7 +16,7 @@ The *Toolbox* widget displays a list of icons representing tools. Clicking on an
 
 ## 3.4 Events
 
-*Click*: when a tool is clicked (or tapped on a touch-enabled device) and therefore selected.
+**Click**: when a tool is clicked (or tapped on a touch-enabled device) and therefore selected.
 
 # 4. Markup & Style
 ## 4.1 Initial markup examples
