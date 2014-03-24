@@ -28,5 +28,5 @@ The **Toolbox** widget displays a list of icons representing tools. Clicking on 
 ## 4.2 Recommended transformed HTML markup
 ## 4.3 Accessibility recommendation
 ## 4.4 CSS & Theme
-# 5. Latest version of plugin
+# 5. Latest version
 # 6. Open issues being discussed
