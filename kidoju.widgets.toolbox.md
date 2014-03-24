@@ -29,4 +29,13 @@ The **Toolbox** widget displays a list of icons representing tools. Clicking on 
 ## 4.3 Accessibility recommendation
 ## 4.4 CSS & Theme
 # 5. Latest version
-# 6. Open issues being discussed
+# 6. Roadmap
+
+## 6.1 vNext
+
+- Improve visual style with better CSS/markup
+- Resize icons to optimize layout when the bounding box is resized.
+
+## 6.2 Further down the road
+
+- Include the ability to upload custom tools 
