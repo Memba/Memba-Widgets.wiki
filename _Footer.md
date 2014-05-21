@@ -1,0 +1,1 @@
+Copyright &copy; 2013-2014 Memba Sarl. All rights reserved.
