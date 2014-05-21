@@ -1,2 +1,3 @@
-See: http://addyosmani.com/writing-modular-js/
-See: http://unscriptable.com/code/AMD-module-patterns/#0
+- See: http://addyosmani.com/writing-modular-js/
+- See: http://unscriptable.com/code/AMD-module-patterns/#0
+- See: http://tech.pro/blog/1639/using-rjs-to-optimize-your-requirejs-project
