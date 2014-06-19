@@ -1,7 +1,9 @@
 The installation of zombie via ```npm install zombie --save-dev``` will fail unless:
+
 1. [Python 2.7.x]() is installed;
 2. Environment variable PYTHON is set to <installdir>/python.exe;
-3. On windows:
+3. On Windows:
+
     * .NET framework 3.5 (including 2.0) is installed - via add/remove windows features in control panel (TBC)
     * [Microsoft Build Tools](http://www.microsoft.com/en-gb/download/details.aspx?id=40760) including VCBuild.exe are installed.
 
