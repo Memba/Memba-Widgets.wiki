@@ -1,6 +1,6 @@
 The installation of zombie via ```npm install zombie --save-dev``` will fail unless:
 
-1. [Python 2.7.x]() is installed;
+1. [Python 2.7.x](https://www.python.org/downloads/windows/) is installed;
 2. Environment variable PYTHON is set to <installdir>/python.exe;
 3. On Windows:
 
