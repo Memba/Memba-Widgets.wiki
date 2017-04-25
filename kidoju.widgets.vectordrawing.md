@@ -60,7 +60,7 @@ Any of these tools can be hidden.
 
 ### Selection tool
 
-The selection tool selects any kendo ui drawing element (circle, image, path, rect, text) on the drawing surface and displays a bounding box (rectangle) with 9 handles:
+The selection tool selects any clicked (mousedown) kendo ui drawing element (circle, image, path, rect, text) on the drawing surface and displays a bounding box (rectangle) with 9 handles:
 - n = north
 - s = south
 - e = east
@@ -71,16 +71,26 @@ The selection tool selects any kendo ui drawing element (circle, image, path, re
 - se = souith west
 - r = rotation.
 
-Each handle is represented as a with rectangle surrounded by a dark stroke (see Background).
+Each handle is represented as a white rectangle surrounded by a dark stroke (see [Background](https://github.com/kidoju/Kidoju-Widgets/wiki/kidoju.widgets.vectordrawing#background)).
 
-Dragging the bounding box after a mousedown inside it translates the element on the drawing surface. 
-Dragging the rotation handle rotates the drawing element on the surface by the angle formed between the lines
+The cursor changes (like Google Docs Slide Presentations):
+- inside the selected shape: move
+- hovering any x handle: x-resize (but ideally should find the best match according to rotation)
+- hovering the r handle: crosshair
+
+Clicking an area of the surface without drawing element simply deselects the currently selected element.
+
+Dragging the bounding box translates the corresponding element on the drawing surface. 
+
+Dragging the rotation handle rotates the corresponding element on the surface around its center (intersection of bounding box diagonals) by the angle formed between the lines
 - element center to handle center
 - element center to the surface point under mouseup
-Dragging any of the ne, nw, se or sw handles resizes the element on the surface proportionally and the drawing element expands or reduces in size between the handle that is moved and the diagonally opposite handle which should not move. 
-Dragging any of the n, s, e and w handles should resize the element respectively on the n-s or w-e axis between the handle that is move and the opposite handle which should not move.
 
-Any selection should update the toolbar with the formatting configuration of the selected element (stroke, fill and font). When not set, default options should apply.
+Dragging any of the ne, nw, se or sw handles resizes the element on the surface proportionally and the drawing element expands or reduces in size between the handle that is dragged and the diagonally opposite handle which should not move.
+
+Dragging any of the n, s, e and w handles should resize the element respectively on the n-s or w-e axis between the handle that is dragged and the opposite handle which should not move.
+
+Any selection should update the toolbar with the formatting configuration of the selected element (stroke, fill and font). When not set, kendo UI default options should apply (be careful they are not the same for path and text).
 
 Note that the handle box (including handles) should be translated (moved), scaled (resized) and rotated with the corresponding element. In particular we do not want't the behavior of https://www.autodraw.com/ where the handle box does not rotate with the corresponding element.
 
@@ -88,18 +98,18 @@ Such interactions are well known and can be experienced on many web sites includ
 
 ### Pen tool
 
-The pen tool is for free drawing. It is largely implemented in the existing prototype.
+The pen tool is for free drawing. It is extensively implemented in the existing prototype including simplification and snoothing.
 
 When the pen tool is selected in the toolbar:
 - **mousedown** on the drawing surface starts a path (path.moveTo)
 - **mousemove** on the drawing surface continues the path (path.lineTo)
 - **mouseup** on the drawing surface ends the path and displays a dialog box: Close and fill this path? YES/NO.
 
-*Note: We are not found of the dialog box and we are open to suggestions as regards optionally closing paths to fill them with color.*
+*Note: We are not keen on the dialog box, so we are open to suggestions as regards optionally closing paths to fill them with color.*
 
 Path is drawn with current format configuration options set in the toolbar for stroke and fill.
 
-Paths drawn with the pen tool are simplified and smoothed on mouseup. If algorithms implemented in *kendo.drawing.pathex* are idempotent maybe this can be done one mousemove for a better user experience.
+Paths drawn with the pen tool are simplified and smoothed on mouseup. If algorithms implemented in [kendo.drawing.pathex](https://github.com/kidoju/Kidoju-Widgets/blob/master/src/js/kendo.drawing.pathex.js) are idempotent, maybe this can be done one mousemove for a better user experience.
 
 After drawing a path with the pen tool (mouseup), the path is selected and the handle box is displayed around it.
 
@@ -114,7 +124,7 @@ When the line tool is selected in the toolbar:
 - another **mousedown** after 300ms (click) starts a new line (path.lineTo)
 - another **mousedown** within 300ms (double click) ends the current path and displays a dialog box: Close and fill this path? YES/NO.
 
-*Note: We are not found of the dialog box and we are open to suggestions as regards optionally closing paths to fill them with color.*
+*Note: We are not keen on the dialog box and we are open to suggestions as regards optionally closing paths to fill them with color.*
 
 Path is drawn with current format configuration options set in the toolbar for stroke and fill.
 
