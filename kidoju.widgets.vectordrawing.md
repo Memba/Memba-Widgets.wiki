@@ -1,17 +1,23 @@
-Vector drawing
+# Vector drawing
 
-Technical requirements
+## Technical requirements
 
-JQuery and Kendo UI professional only. No third party library.
-Targets web and mobile.
-Test (jscs and jshint)
-Important: scale
-Multilingual
-Log
-Assert
-Typescript.
-Comments.
-Pull requests.
+The **kendo.ui.VectorDrawing** widget shall be built with jQuery and Kendo UI professional only, especially using the kendo drawing API. No third party library should be used including D3, RaphaelJS or else.
+
+**kendo.ui.VectorDrawing** is a custom widget as described at http://docs.telerik.com/kendo-ui/intro/widget-basics/create-custom-kendo-widget.
+
+The widget targets all web browsers and mobile devices supported by jQuery and Kendo UI (latest versions).
+
+Code should lint with ESLint as we will switch from JSHINT + JSCS.
+
+Check our coding guidelines about asserts, comments and logs. TODO
+
+VERY IMPORTANT: We have a specific technical requirements that the widget should support being embedded in a scaled div (See CSS 2D Transforms), so mouse coordinates should be converted into a scaled drawing surface coordinates. 
+
+## Technical requirements
+
+
+
 
 The general architecture of an mvvm kendo ui widget is:
 On mouse down and mouse mouse, draw on screen,
