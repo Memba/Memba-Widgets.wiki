@@ -60,7 +60,18 @@ Any of these tools can be hidden.
 
 ### Selection tool
 
-The selection tool selects any kendo ui drawing element (circle, image, path, rect, text) on the drawing surface and displays a bounding box (rectangle) with 9 handles (n, s, e, w, ne, nw, se, sw + a rotation handle).
+The selection tool selects any kendo ui drawing element (circle, image, path, rect, text) on the drawing surface and displays a bounding box (rectangle) with 9 handles:
+- n = north
+- s = south
+- e = east
+- w = west
+- ne = north-east
+- nw = north-west
+- se = south-east
+- se = souith west
+- r = rotation.
+
+Each handle is represented as a with rectangle surrounded by a dark stroke (see Background).
 
 Dragging the bounding box after a mousedown inside it translates the element on the drawing surface. 
 Dragging the rotation handle rotates the drawing element on the surface by the angle formed between the lines
