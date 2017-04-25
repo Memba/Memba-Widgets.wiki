@@ -23,9 +23,9 @@ The vector drawing widget is actually two widgets:
 - a drawing toolbar which can be located anywhere on the page by targeting a CSS selector.
 
 The drawing surface receives mouse/touch events and displays the drawing. In the following requirements:
-- mousedown is actually mousedown or touchstart,
-- mousemove is actually mousemove or touchmove,
-- mouseup is actually is mouseup or touchup,
+- **mousedown** is actually *mousedown* or *touchstart*,
+- **mousemove** is actually *mousemove* or *touchmove*,
+- **mouseup** is actually *mouseup* or *touchend*,
 considering the widgets does not support multitouch (only single touch).
 
 The toolbar comprises the following tools:
@@ -36,18 +36,33 @@ The toolbar comprises the following tools:
 - Line tool
 - Shape tool
 - Image tool
-- Stroke (Border) color tool
-- Stroke (Border) width tool
-- Stroke ()
+- Stroke (border) color tool
+- Stroke (border) width tool
+- Stroke (border) dash type tool
 - Fill color tool
 - Opacity tool
 - Text size tool
 - Text font tool
+- Arrange tool (bring to front, send to back)
+
+Any of these tools can be hidden.
 
 ### Selection tool
 
+The selection tool selects any kendo ui drawing element (circle, image, path, rect, text) on the drawing surface and displays a bounding box (rectangle) with 9 handles (n, s, e, w, ne, nw, se, sw + a rotation handle).
+
+Dragging the bounding box after a mousedown inside it translates the element on the drawing surface. 
+Dragging the rotation handle rotates the drawing element on the surface by the angle formed between the lines
+- element center to handle center
+- element center to the surface point under mouseup
+Dragging any of the ne, nw, se or sw handles resizes the element on the surface proportionally and the drawing element expands or reduces in size between the handle that is moved and the diagonally opposite handle which should not move. 
+Dragging any of the n, s, e and w handles should resize the element respectively on the n-s or w-e axis between the handle that is move and the opposite handle which should not move.
 
 ### Path modification tool
+
+
+
+### Pen tool
 
 
 The pen tool is for free drawing.
