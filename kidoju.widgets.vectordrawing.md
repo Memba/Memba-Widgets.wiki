@@ -72,13 +72,13 @@ The pen tool is for free drawing. It is largely implemented in the existing prot
 When the pen tool is selected in the toolbar:
 - **mousedown** on the drawing surface starts a path (path.moveTo)
 - **mousemove** on the drawing surface continues the path (path.lineTo)
-- **mouseup** on the drawing surface ends the path and displays a dialog box: Close this path? YES/NO.
+- **mouseup** on the drawing surface ends the path and displays a dialog box: Close and fill this path? YES/NO.
 
-Note: We are not found of the dialog box and we are open to suggestions as regards optionally closing paths to fill them with color.
+*Note: We are not found of the dialog box and we are open to suggestions as regards optionally closing paths to fill them with color.*
 
-Path is drawn with current format configuration options for stroke and fill.
+Path is drawn with current format configuration options set in the toolbar for stroke and fill.
 
-Paths are simplified and smoothed on mouseup. If algorithms implemented in *kendo.drawing.pathex* are idempotent maybe this can be done one mousemove for a better user experience.
+Paths drawn with the pen tool are simplified and smoothed on mouseup. If algorithms implemented in *kendo.drawing.pathex* are idempotent maybe this can be done one mousemove for a better user experience.
 
 After drawing a path with the pen tool (mouseup), the path is selected and the handle box is displayed around it.
 
@@ -90,35 +90,46 @@ When the line tool is selected in the toolbar:
 - **mousedown** on the drawing surface starts a line (path.moveTo)
 - **mousemove** does nothing,
 - **mouseup** does nothing,
-- another **mousedown** after 300ms (click) or more than 10px away starts a new line (line to)
-Mousedown within 300ms (double click) and within 10px ends the path.
+- another **mousedown** after 300ms (click) starts a new line (path.lineTo)
+- another **mousedown** within 300ms (double click) ends the current path and displays a dialog box: Close and fill this path? YES/NO.
 
-Path is drawn with current format configuration options for stroke and fill.
+*Note: We are not found of the dialog box and we are open to suggestions as regards optionally closing paths to fill them with color.*
 
-A message box asks "close the path?" (Or maybe there is a better solution - TBC)
+Path is drawn with current format configuration options set in the toolbar for stroke and fill.
 
-After drawing line path is selected.
+After drawing a path with the line tool (mouseup), the path is selected and the handle box is displayed around it.
 
-When the selection tool is selected in the toolbar:
-mousedown draws handles
+### Path modification tool (quote as an option)
 
-### Path modification tool
+Although mentioned here, the path modification tool is not part of the toolbar. It is activated by double clicking (double tapping) an existing path. A double click can be handled as two mousedown events within 300ms (on the same drawing element or alternatively within a radius of the first mousedown event).
 
-Although mentioned here, the path modification tool is not part of the toolbar. It is activated by double clicking (double tapping) a path. A double click can be handled as two mousedown events within 300ms (on the same drawing element or alternatively within a radius of the first mousedown event).
+The path modification tool draws handles on anchors of segments, so that they can be moved to correct a path. The path modification tool also draws handles on control points of segments, so that they can be moved to correct curves. An example of such handles is available at http://jsfiddle.net/m1erickson/98G9F/.
 
-The path modification tool selects a path (nothing occurs with other elements including images and text) and displays handles on all anchors as in 
+We will abide the following convention (as in Adobe Illustrator and other tools):
+- anchor handles are plain dark rectangles (to distinguish them from the handle box handles);
+- control point handles are plain dark discs with lines to anchor handles.
+
+See also http://paperjs.org/features/#selection-outlines
+
+TODO: Specify (with scaling and touch devices in mind):
+-------------------------------------------
+- Adding anchors points,
+- Removing anchor points,
+- Converting anchor points (add/remove control points)
 
 ### Shape tool
 
 The shape tool is for adding shapes.
 
-The shape tool displays a pop up with a list of shapes. Clicking one of these shapes adds it to the drawing surface.
+The shape tool displays a pop up with a list of shapes. Selecting one of these shapes, then clicking the drawing surface adds the shape to the drawing surface at the mouse position (top, left).
 
+If the mouseup occurs immediately, the shape is added with a predefined size configured in the widget options. Otherwise, mousemove/mouseup events are used to size the shape as if dragging the se handle. In case of any doubt check Microsoft Powerpoint and Google Docs slide presentations.
 
+These shapes are recorded as paths. Note that there is an obvious benefit in not using drawing.Rect and drawing.Circle to draw rectangles and circles but using drawing.Path instead if we develop the optional Path modification tool.
 
 ### Image tool
 
-The image tool is for embedding images.
+The image tool is for embedding bitmap images. Clicking the image tool opens our asset manager (kidoju.widgets.assetmanager) to select an image (after possibly uploading it).
 
 
 
@@ -126,8 +137,10 @@ The image tool is for embedding images.
 
 
 
-
 ### Stroke (border) color tool
+
+
+
 ### Stroke (border) width tool
 ### Stroke (border) dash type tool
 ### Fill color tool
@@ -140,12 +153,17 @@ The image tool is for embedding images.
 
 ### Grid tool (snapping)
 
+
+
 ### Delete tool
 
 
 ### Enable/disable
 
 
+### Background
+
+Dark/light
 
 ## Technical Architecture
 
@@ -191,6 +209,10 @@ The opacity in the toolbar applies to the drawing element (stroke and fill). In 
 
 Kendo UI allows other stroke options which we might want to implement in the future, including lineCap and lineJoin. See 
 http://docs.telerik.com/kendo-ui/api/javascript/drawing/stroke-options.
+
+### Grouping
+
+### Union, Intersection, ....
 
 ### Image editor
 
