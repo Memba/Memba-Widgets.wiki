@@ -143,7 +143,6 @@ We will abide the following convention (as in Adobe Illustrator and other tools)
 See also http://paperjs.org/features/#selection-outlines
 
 TODO: Specify (with scaling and touch devices in mind):
--------------------------------------------
 - Adding anchors points,
 - Removing anchor points,
 - Converting anchor points (add/remove control points)
