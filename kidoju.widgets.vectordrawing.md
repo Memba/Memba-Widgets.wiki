@@ -4,13 +4,13 @@
 
 The **kendo.ui.VectorDrawing** widget shall be built with jQuery and Kendo UI professional only, especially using the kendo drawing API. No third party library should be used including D3, RaphaelJS or else.
 
-**kendo.ui.VectorDrawing** is a custom widget as described at http://docs.telerik.com/kendo-ui/intro/widget-basics/create-custom-kendo-widget.
+**kendo.ui.VectorDrawing** is a custom widget as described in the [Kendo Ui docs](http://docs.telerik.com/kendo-ui/intro/widget-basics/create-custom-kendo-widget).
 
 The widget targets all web browsers and mobile devices supported by jQuery and Kendo UI (latest versions).
 
 Code should lint with ESLint as we will switch from JSHINT + JSCS.
 
-Check our coding guidelines about asserts, comments and logs. TODO
+Check our [coding guidelines about asserts, comments and logs](https://github.com/kidoju/Kidoju-Widgets/wiki/Contributing-Guidelines).
 
 VERY IMPORTANT: We have a specific technical requirements that the widget should support being embedded in a scaled div (See CSS 2D Transforms), so mouse coordinates should be converted into a scaled drawing surface coordinates. 
 
