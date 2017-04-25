@@ -12,7 +12,7 @@ Code should lint with ESLint as we will switch from JSHINT + JSCS.
 
 Check our [coding guidelines about asserts, comments and logs](https://github.com/kidoju/Kidoju-Widgets/wiki/Contributing-Guidelines).
 
-VERY IMPORTANT: We have a specific technical requirements that the widget should support being embedded in a scaled div (See CSS 2D Transforms), so mouse coordinates should be converted into a scaled drawing surface coordinates. 
+VERY IMPORTANT: We have a specific technical requirements that the widget should support being embedded in a scaled div (See CSS 2D Transforms), so mouse coordinates should be converted into **scaled** drawing surface coordinates. 
 
 ## Functional requirements
 
@@ -31,7 +31,6 @@ considering this widget will not support multitouch (only single touch).
 The toolbar comprises the following tools:
 
 - Selection tool
-- Path modification tool
 - Pen tool
 - Line tool
 - Shape tool
@@ -45,6 +44,7 @@ The toolbar comprises the following tools:
 - Text font tool
 - Grid tool
 - Arrange tool (bring to front, send to back)
+- Delete tool
 
 Any of these tools can be hidden.
 
@@ -59,15 +59,11 @@ Dragging the rotation handle rotates the drawing element on the surface by the a
 Dragging any of the ne, nw, se or sw handles resizes the element on the surface proportionally and the drawing element expands or reduces in size between the handle that is moved and the diagonally opposite handle which should not move. 
 Dragging any of the n, s, e and w handles should resize the element respectively on the n-s or w-e axis between the handle that is move and the opposite handle which should not move.
 
-Note that the handle box (including handles) should be translated (moved), scaled (resized) and rotated with the corresponding element. In particular we do not want't the behaviour of https://www.autodraw.com/ where the handle box does not rotate with the corresponding element.
+Any selection should update the toolbar with the formatting configuration of the selected element (stroke, fill and font). When not set, default options should apply.
 
-Such interactions are well known and can be experienced on many web sites including Google Docs slide presentations. The only difference is we want the corner (nw, sw, ne, se) handles to resize elements proportionally as in http://zwibbler.com/.
+Note that the handle box (including handles) should be translated (moved), scaled (resized) and rotated with the corresponding element. In particular we do not want't the behavior of https://www.autodraw.com/ where the handle box does not rotate with the corresponding element.
 
-### Path modification tool
-
-The path modification tool selects a path (nothing occurs with other elements including images and text) and displays handles on all anchors as in 
-
-See mentions about circles, ellipsis and rectangles in the shape tool.
+Such interactions are well known and can be experienced on many web sites including Google Docs slide presentations. The only difference is we want the corner (nw, sw, ne, se) handles to resize elements proportionally as in http://zwibbler.com/ where as the other handles (n, s, e, w) allow resizing without keeping proportions.
 
 ### Pen tool
 
@@ -82,25 +78,19 @@ Note: We are not found of the dialog box and we are open to suggestions as regar
 
 Path is drawn with current format configuration options for stroke and fill.
 
-Paths are simplified and smoothed on mouseup. If algorithms are idempotent maybe this can be done one mousemove.
+Paths are simplified and smoothed on mouseup. If algorithms implemented in *kendo.drawing.pathex* are idempotent maybe this can be done one mousemove for a better user experience.
 
-After drawing, .
-
-
-
-In selection handles should be displayed 
-
-Grid?
+After drawing a path with the pen tool (mouseup), the path is selected and the handle box is displayed around it.
 
 ### Line tool
 
 The line tool is for drawing shapes made of straight lines.
 
 When the line tool is selected in the toolbar:
-mousedown starts a line (move to)
-Mousemouse does nothing,
-Mouseup does nothing,
-Mousedown after 300ms (click) or more than 10px away starts a new line (line to)
+- **mousedown** on the drawing surface starts a line (path.moveTo)
+- **mousemove** does nothing,
+- **mouseup** does nothing,
+- another **mousedown** after 300ms (click) or more than 10px away starts a new line (line to)
 Mousedown within 300ms (double click) and within 10px ends the path.
 
 Path is drawn with current format configuration options for stroke and fill.
@@ -111,6 +101,12 @@ After drawing line path is selected.
 
 When the selection tool is selected in the toolbar:
 mousedown draws handles
+
+### Path modification tool
+
+Although mentioned here, the path modification tool is not part of the toolbar. It is activated by double clicking (double tapping) a path. A double click can be handled as two mousedown events within 300ms (on the same drawing element or alternatively within a radius of the first mousedown event).
+
+The path modification tool selects a path (nothing occurs with other elements including images and text) and displays handles on all anchors as in 
 
 ### Shape tool
 
@@ -143,6 +139,8 @@ The image tool is for embedding images.
 
 
 ### Grid tool (snapping)
+
+### Delete tool
 
 
 ### Enable/disable
