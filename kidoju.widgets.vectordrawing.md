@@ -26,7 +26,7 @@ The drawing surface receives mouse/touch events and displays the drawing. In the
 - **mousedown** is actually *mousedown* or *touchstart*,
 - **mousemove** is actually *mousemove* or *touchmove*,
 - **mouseup** is actually *mouseup* or *touchend*,
-considering the widgets does not support multitouch (only single touch).
+considering this widget will not support multitouch (only single touch).
 
 The toolbar comprises the following tools:
 
@@ -43,6 +43,7 @@ The toolbar comprises the following tools:
 - Opacity tool
 - Text size tool
 - Text font tool
+- Grid tool
 - Arrange tool (bring to front, send to back)
 
 Any of these tools can be hidden.
@@ -58,27 +59,32 @@ Dragging the rotation handle rotates the drawing element on the surface by the a
 Dragging any of the ne, nw, se or sw handles resizes the element on the surface proportionally and the drawing element expands or reduces in size between the handle that is moved and the diagonally opposite handle which should not move. 
 Dragging any of the n, s, e and w handles should resize the element respectively on the n-s or w-e axis between the handle that is move and the opposite handle which should not move.
 
+Note that the handle box (including handles) should be translated (moved), scaled (resized) and rotated with the corresponding element. In particular we do not want't the behaviour of https://www.autodraw.com/ where the handle box does not rotate with the corresponding element.
+
+Such interactions are well known and can be experienced on many web sites including Google Docs slide presentations. The only difference is we want the corner (nw, sw, ne, se) handles to resize elements proportionally as in http://zwibbler.com/.
+
 ### Path modification tool
 
+The path modification tool selects a path (nothing occurs with other elements including images and text) and displays handles on all anchors as in 
 
+See mentions about circles, ellipsis and rectangles in the shape tool.
 
 ### Pen tool
 
+The pen tool is for free drawing. It is largely implemented in the existing prototype.
 
-The pen tool is for free drawing.
+When the pen tool is selected in the toolbar:
+- **mousedown** on the drawing surface starts a path (path.moveTo)
+- **mousemove** on the drawing surface continues the path (path.lineTo)
+- **mouseup** on the drawing surface ends the path and displays a dialog box: Close this path? YES/NO.
 
-When the pen tool is selected in the toolbar
-Mouse down starts a path (move To)
-Mouse move continues the path (lineto)
-mouse up ends the path.
+Note: We are not found of the dialog box and we are open to suggestions as regards optionally closing paths to fill them with color.
 
 Path is drawn with current format configuration options for stroke and fill.
 
-A message box asks "close the path?" Or better solution
+Paths are simplified and smoothed on mouseup. If algorithms are idempotent maybe this can be done one mousemove.
 
-Paths are simplified and smoothed on mouse up. If algorithms are idempotent maybe this can be done one mouse move.
-
-After drawing, pen path is selected.
+After drawing, .
 
 
 
@@ -86,7 +92,7 @@ In selection handles should be displayed
 
 Grid?
 
-Line tool
+### Line tool
 
 The line tool is for drawing shapes made of straight lines.
 
@@ -106,53 +112,52 @@ After drawing line path is selected.
 When the selection tool is selected in the toolbar:
 mousedown draws handles
 
-
-When the skew tool is selected. ...
-
-
-Shape tool
+### Shape tool
 
 The shape tool is for adding shapes.
 
 The shape tool displays a pop up with a list of shapes. Clicking one of these shapes adds it to the drawing surface.
 
-Rectangle
-
-Circle
-
-Other shapes
 
 
-Image tool
+### Image tool
 
 The image tool is for embedding images.
 
 
 
-Text tool
-
-
-
-Formatting tools
-
-Fill colour
-
-Opacity
-
-Stroke colour
+### Text tool
 
 
 
 
-Grid and snapping
+### Stroke (border) color tool
+### Stroke (border) width tool
+### Stroke (border) dash type tool
+### Fill color tool
+### Opacity tool
+### Text size tool
+### Text font tool
+### Arrange tool (bring to front, send to back)
 
 
-Enable/disable
+
+### Grid tool (snapping)
+
+
+### Enable/disable
 
 
 
-Multiple components
+## Technical Architecture
 
+### General
+
+
+
+### Toolbar
+
+### 
 
 
 The general architecture of an mvvm kendo ui widget is:
@@ -177,3 +182,19 @@ Minus (-) sends en element backward
 Any doubt, consider in the following order:
 Adobe comp on iOS
 adobe illustrator.
+
+## For future reference
+
+### Opacity
+
+The opacity in the toolbar applies to the drawing element (stroke and fill). In the future, we might want to apply opacity either to the stroke or to the fill or both.
+
+### Other stroke options
+
+Kendo UI allows other stroke options which we might want to implement in the future, including lineCap and lineJoin. See 
+http://docs.telerik.com/kendo-ui/api/javascript/drawing/stroke-options.
+
+### Image editor
+
+We need to be able to edit images in the asset manager, including resizing and cropping images. It is not yet clear whether this is the purpose of this widget or another widget.
+
