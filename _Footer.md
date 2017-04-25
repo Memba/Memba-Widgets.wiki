@@ -1,1 +1,1 @@
-Copyright &copy; 2013-2014 Memba Sarl. All rights reserved.
+Copyright &copy; 2013-2017 Memba Sarl. All rights reserved.
