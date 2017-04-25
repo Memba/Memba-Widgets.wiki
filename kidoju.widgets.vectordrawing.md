@@ -1,8 +1,18 @@
 # Vector drawing
 
+## Objective
+
+The objective is to add drawing features to Kidoju as in Microsoft PowerPoint or Google Docs Slide Presentations. There is a difference though: we are not directly drawing to a slide. We are drawing on a drawing surface which is then added to the Kidoju stage. All elements drawn on that surface are part of the same image.
+
+Among the benefits of such an approach:
+- a better separation of concerns between vector drawing and the kidoju stage and as a consequence streamlined code;
+- the ability to power vector drawing with advanced features like bezier curve anchors and control points.
+
+Form a UX perspective, this approach is similar to inserting a drawing canvas in Microsoft Word.
+
 ## Technical requirements
 
-The **kendo.ui.VectorDrawing** widget shall be built with jQuery and Kendo UI professional only, especially using the kendo drawing API. No third party library should be used including D3, RaphaelJS or else.
+The **kendo.ui.VectorDrawing** widget shall be built with jQuery and Kendo UI professional only, especially using the kendo drawing API. No third party library should be used including D3, RaphaelJS, PaperJS or else.
 
 **kendo.ui.VectorDrawing** is a custom widget as described in the [Kendo UI docs](http://docs.telerik.com/kendo-ui/intro/widget-basics/create-custom-kendo-widget).
 
@@ -12,7 +22,7 @@ Code should lint with ESLint as we will switch from JSHINT + JSCS.
 
 Check our [coding guidelines about asserts, comments and logs](https://github.com/kidoju/Kidoju-Widgets/wiki/Contributing-Guidelines).
 
-VERY IMPORTANT: We have a specific technical requirements that the widget should support being embedded in a scaled div (See CSS 2D Transforms), so mouse coordinates should be converted into **scaled** drawing surface coordinates. 
+**VERY IMPORTANT**: We have a specific technical requirements that the widget should support being embedded in a scaled div (See CSS 2D Transforms), so mouse coordinates should be converted into **scaled** drawing surface coordinates as implemented in the prototype available at https://github.com/kidoju/Kidoju-Widgets/blob/master/src/kidoju.widgets.vectordrawing.html. 
 
 ## Functional requirements
 
