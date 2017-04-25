@@ -4,7 +4,7 @@
 
 The **kendo.ui.VectorDrawing** widget shall be built with jQuery and Kendo UI professional only, especially using the kendo drawing API. No third party library should be used including D3, RaphaelJS or else.
 
-**kendo.ui.VectorDrawing** is a custom widget as described in the [Kendo Ui docs](http://docs.telerik.com/kendo-ui/intro/widget-basics/create-custom-kendo-widget).
+**kendo.ui.VectorDrawing** is a custom widget as described in the [Kendo UI docs](http://docs.telerik.com/kendo-ui/intro/widget-basics/create-custom-kendo-widget).
 
 The widget targets all web browsers and mobile devices supported by jQuery and Kendo UI (latest versions).
 
@@ -14,26 +14,41 @@ Check our [coding guidelines about asserts, comments and logs](https://github.co
 
 VERY IMPORTANT: We have a specific technical requirements that the widget should support being embedded in a scaled div (See CSS 2D Transforms), so mouse coordinates should be converted into a scaled drawing surface coordinates. 
 
-## Technical requirements
+## Functional requirements
+
+### Drawing surface and toolbar
+
+The vector drawing widget is actually two widgets:
+- a drawing surface which can be embedded in a scaled div,
+- a drawing toolbar which can be located anywhere on the page by targeting a CSS selector.
+
+The drawing surface receives mouse/touch events and displays the drawing. In the following requirements:
+- mousedown is actually mousedown or touchstart,
+- mousemove is actually mousemove or touchmove,
+- mouseup is actually is mouseup or touchup,
+considering the widgets does not support multitouch (only single touch).
+
+The toolbar comprises the following tools:
+
+- Selection tool
+- Path modification tool
+- Pen tool
+- Line tool
+- Shape tool
+- Image tool
+- Stroke (Border) color tool
+- Stroke (Border) width tool
+- Stroke ()
+- Fill color tool
+- Opacity tool
+- Text size tool
+- Text font tool
+
+### Selection tool
 
 
+### Path modification tool
 
-
-The general architecture of an mvvm kendo ui widget is:
-On mouse down and mouse mouse, draw on screen,
-On mouse up, persist to bound observable which should trigger the refresh method.
-
-Value or source binding.
-
-Functional requirements
-
-Describe surface and toolbar
-
-Mousedown is mousedown or touch start,
-Mouse move is mousedown or touch
-Mouse up is mousedown or
-
-Pen tool
 
 The pen tool is for free drawing.
 
@@ -124,6 +139,12 @@ Enable/disable
 Multiple components
 
 
+
+The general architecture of an mvvm kendo ui widget is:
+On mouse down and mouse mouse, draw on screen,
+On mouse up, persist to bound observable which should trigger the refresh method.
+
+Value or source binding.
 
 
 Keyboard events
