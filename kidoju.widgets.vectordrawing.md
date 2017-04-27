@@ -65,10 +65,12 @@ Optionally (and not represented), we are considering:
 - A crop/clipping command (see below).
 
 For future versions, we are also considering:
+- Undo Redo
 - Cut, Copy, Paste,
 - A zooming command
 - A grouping command,
-- Union and intersection commands
+- A remove transformations command (maybe undo/redo is enough) especially to restore image proportions,
+- Union and intersection commands.
 
 Any of these tools can be hidden by defining a list of toolbar items on the vector drawing widget in a [similar way as the kendo.ui.Spreadsheet widget does](http://docs.telerik.com/kendo-ui/api/javascript/ui/spreadsheet#configuration-toolbar).
 
