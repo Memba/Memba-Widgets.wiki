@@ -39,7 +39,7 @@ The drawing surface receives mouse/touch events and displays the drawing. In the
 - **mouseup** is actually *mouseup* or *touchend*,
 considering this widget will not support multitouch (only single touch).
 
-
+![Vector Drawing Widget](https://raw.githubusercontent.com/kidoju/Kidoju-Widgets/master/graphics/kidoju.widgets.vectordrawing/specs.vectordrawing.002.png)
 
 The toolbar comprises the following tools:
 
