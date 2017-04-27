@@ -63,16 +63,19 @@ The toolbar comprises the following tools:
 
 Optionally (and not represented), we are considering:
 - A crop/clipping command (see below).
+- Arrow heads
+
+Any of these tools can be hidden by defining a list of toolbar items on the vector drawing widget in a [similar way as the kendo.ui.Spreadsheet widget does](http://docs.telerik.com/kendo-ui/api/javascript/ui/spreadsheet#configuration-toolbar).
 
 For future versions, we are also considering:
 - Undo Redo
 - Cut, Copy, Paste,
-- A zooming command
+- Connectors,
+- Layouts as available via the drawing API,
+- A zooming command,
 - A grouping command,
 - A remove transformations command (maybe undo/redo is enough) especially to restore image proportions,
 - Union and intersection commands.
-
-Any of these tools can be hidden by defining a list of toolbar items on the vector drawing widget in a [similar way as the kendo.ui.Spreadsheet widget does](http://docs.telerik.com/kendo-ui/api/javascript/ui/spreadsheet#configuration-toolbar).
 
 ### Selection tool
 
