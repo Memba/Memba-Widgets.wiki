@@ -2,13 +2,12 @@
 
 ## Objective
 
-The objective is to add drawing features to Kidoju as in Microsoft PowerPoint or Google Docs Slide Presentations. There is a difference though: we are not directly drawing to a slide. We are drawing on a drawing surface which is then added to the Kidoju stage. All elements drawn on that surface are part of the same image.
+The objective is to add drawing features to Kidoju as in Microsoft PowerPoint or Google Docs Slide Presentations. There is a difference though: we are not directly drawing to a slide (Kidoju Page). We are drawing on a drawing surface which is then added to the Kidoju stage of a page. All elements drawn on that surface are part of the same image. From a UX perspective, this approach is similar to inserting a drawing canvas in Microsoft Word.
 
 Among the benefits of such an approach:
 - a better separation of concerns between vector drawing and the kidoju stage and as a consequence streamlined code;
 - the ability to power vector drawing with advanced features like bezier curve anchors and control points.
-
-Form a UX perspective, this approach is similar to inserting a drawing canvas in Microsoft Word.
+- the ability to modify any image.
 
 ## Technical requirements
 
