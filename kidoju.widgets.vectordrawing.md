@@ -29,7 +29,9 @@ Check our [coding guidelines about asserts, comments and logs](https://github.co
 
 The vector drawing widget is actually two widgets:
 - a drawing surface which can be embedded in a scaled div,
-- a drawing toolbar which can be located anywhere on the page by targeting a CSS selector.
+- a drawing toolbar which can be located anywhere on the page by targeting a CSS selector in the widget options.
+
+![Vector Drawing Widget](https://raw.githubusercontent.com/kidoju/Kidoju-Widgets/master/graphics/kidoju.widgets.vectordrawing/specs.vectordrawing.001.png)
 
 The drawing surface receives mouse/touch events and displays the drawing. In the following requirements:
 - **mousedown** is actually *mousedown* or *touchstart*,
@@ -37,7 +39,7 @@ The drawing surface receives mouse/touch events and displays the drawing. In the
 - **mouseup** is actually *mouseup* or *touchend*,
 considering this widget will not support multitouch (only single touch).
 
-![Widget](https://raw.githubusercontent.com/kidoju/Kidoju-Widgets/master/graphics/kidoju.widgets.vectordrawing/specs.vectordrawing.001.png)
+
 
 The toolbar comprises the following tools:
 
