@@ -7,7 +7,7 @@ The objective is to add drawing features to Kidoju as in Microsoft PowerPoint or
 Among the benefits of such an approach:
 - a better separation of concerns between vector drawing and the kidoju stage and as a consequence streamlined code;
 - the ability to power vector drawing with advanced features like bezier curve anchors and control points.
-- the ability to modify any image.
+- the ability to enhance an image with arrows, text and callouts.
 
 ## Technical requirements
 
@@ -21,7 +21,7 @@ Code should lint with ESLint as we will switch from JSHINT + JSCS.
 
 Check our [coding guidelines about asserts, comments and logs](https://github.com/kidoju/Kidoju-Widgets/wiki/Contributing-Guidelines).
 
-**VERY IMPORTANT**: We have a specific technical requirements that the widget should support being embedded in a scaled div (See CSS 2D Transforms), so mouse coordinates should be converted into **scaled** drawing surface coordinates as implemented in the prototype available at https://github.com/kidoju/Kidoju-Widgets/blob/master/src/kidoju.widgets.vectordrawing.html. 
+**VERY IMPORTANT**: We have a specific technical requirement that the widget should support being embedded in a scaled div (See CSS 2D Transforms), so mouse coordinates should be converted into **scaled** drawing surface coordinates as implemented in the prototype available at https://github.com/kidoju/Kidoju-Widgets/blob/master/src/kidoju.widgets.vectordrawing.html. 
 
 ## Functional requirements
 
@@ -48,22 +48,29 @@ The toolbar comprises the following tools:
 - Line tool
 - Shape tool
 - Image tool
-- Stroke (border) color tool
-- Stroke (border) width tool
-- Stroke (border) dash type tool
-- Fill color tool
-- Opacity tool
-- Text size tool
-- Text font tool
-- Grid tool
-- Arrange tool (bring to front, send to back)
-- Delete tool
+- Text tool
+- Fill color configuration
+- Stroke (border) color configuration
+- Stroke (border) width configuration
+- Stroke (border) dash type configuration
+- Opacity configuration (not represented)
+- Bold and Italic configuration
+- Text size configuration
+- Text font configuration
+- Arrange commands (bring to front, send to back)
+- Snapping Grid command
+- Delete command
 
-Any of these tools can be hidden.
+Optionally (and not represented), we are considering:
+- A crop/clipping command,
+- A grouping command,
+- Union and intersection commands
+
+Any of these tools can be hidden by defining a list of toolbar items on the vector drawing widget in a [similar way as the kendo.ui.Spreadsheet widget does](http://docs.telerik.com/kendo-ui/api/javascript/ui/spreadsheet#configuration-toolbar).
 
 ### Selection tool
 
-The selection tool selects any clicked (mousedown) kendo ui drawing element (circle, image, path, rect, text) on the drawing surface and displays a bounding box (rectangle) with 9 handles:
+The selection tool selects any clicked (mousedown) kendo ui drawing element (path, shape, image, text, ...) on the drawing surface and displays a bounding box (rectangle) with 9 handles:
 - n = north
 - s = south
 - e = east
@@ -78,10 +85,10 @@ Each handle is represented as a white rectangle surrounded by a dark stroke (see
 
 The cursor changes (like Google Docs Slide Presentations):
 - inside the selected shape: move
-- hovering any x handle: x-resize (but ideally should find the best match according to rotation)
-- hovering the r handle: crosshair
+- hovering any x handle: x-resize (preferably should find the best match according to rotation)
+- hovering the r handle: crosshair (or better, a custom rotation.cur)
 
-Clicking an area of the surface without drawing element simply deselects the currently selected element.
+When several elements are piled the select tool selects the front element (last drawn). The arrange tool changes the order to allow the selection of any back element (drawn before). Selecting another tool or clicking an area of the surface without drawing element simply deselects the currently selected element.
 
 Dragging the bounding box translates the corresponding element on the drawing surface. 
 
