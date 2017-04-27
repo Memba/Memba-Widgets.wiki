@@ -62,7 +62,11 @@ The toolbar comprises the following tools:
 - Delete command
 
 Optionally (and not represented), we are considering:
-- A crop/clipping command,
+- A crop/clipping command (see below).
+
+For future versions, we are also considering:
+- Cut, Copy, Paste,
+- A zooming command
 - A grouping command,
 - Union and intersection commands
 
@@ -217,10 +221,13 @@ Dark/light
 
 
 
+### Model-View-Controller
+
+
+### Persistence
+
+
 ### Toolbar
-
-### 
-
 
 The general architecture of an mvvm kendo ui widget is:
 On mouse down and mouse mouse, draw on screen,
@@ -229,7 +236,7 @@ On mouse up, persist to bound observable which should trigger the refresh method
 Value or source binding.
 
 
-Keyboard events
+### Keyboard events
 
 Keyboard events are only relevant in selection mode.
 
@@ -256,9 +263,6 @@ The opacity in the toolbar applies to the drawing element (stroke and fill). In 
 Kendo UI allows other stroke options which we might want to implement in the future, including lineCap and lineJoin. See 
 http://docs.telerik.com/kendo-ui/api/javascript/drawing/stroke-options.
 
-### Grouping
-
-### Union, Intersection, ....
 
 ### Image editor
 
