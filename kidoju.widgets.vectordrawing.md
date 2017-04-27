@@ -108,9 +108,9 @@ Note that the handle box (including handles) should be translated (moved), scale
 
 Such interactions are well known and can be experienced on many web sites including Google Docs slide presentations. The only difference is we want the corner (nw, sw, ne, se) handles to resize elements proportionally as in http://zwibbler.com/ where as the other handles (n, s, e, w) allow resizing without keeping proportions.
 
-Note that translation (already done) and rotation are very easy to implement. Resizing of rotated elements is the complicated part:
-
-![Vector Drawing Resizing](https://raw.githubusercontent.com/kidoju/Kidoju-Widgets/master/test/samples/move-resize-rotate.png)
+Note that translation (already done) and rotation are very easy to implement. Resizing of rotated elements is the complicated part. Algorithms can be found at:
+- https://github.com/kidoju/Kidoju-Widgets/blob/master/test/samples/move-resize-rotate.md
+- https://github.com/kidoju/Kidoju-Widgets/blob/master/test/samples/move-resize-rotate.html
 
 ### Pen tool
 
