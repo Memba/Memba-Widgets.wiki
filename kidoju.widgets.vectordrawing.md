@@ -39,9 +39,9 @@ The drawing surface receives mouse/touch events and displays the drawing. In the
 - **mouseup** is actually *mouseup* or *touchend*,
 considering this widget will not support multitouch (only single touch).
 
-![Vector Drawing Widget](https://raw.githubusercontent.com/kidoju/Kidoju-Widgets/master/graphics/kidoju.widgets.vectordrawing/specs.vectordrawing.002.png)
-
 The toolbar comprises the following tools:
+
+![Vector Drawing ToolBar](https://raw.githubusercontent.com/kidoju/Kidoju-Widgets/master/graphics/kidoju.widgets.vectordrawing/specs.vectordrawing.002.png)
 
 - Selection tool
 - Pen tool
@@ -83,6 +83,8 @@ The selection tool selects any clicked (mousedown) kendo ui drawing element (pat
 
 Each handle is represented as a white rectangle surrounded by a dark stroke (see [Background](https://github.com/kidoju/Kidoju-Widgets/wiki/kidoju.widgets.vectordrawing#background)).
 
+![Vector Drawing Selection](https://raw.githubusercontent.com/kidoju/Kidoju-Widgets/master/graphics/kidoju.widgets.vectordrawing/specs.vectordrawing.003.png)
+
 The cursor changes (like Google Docs Slide Presentations):
 - inside the selected shape: move
 - hovering any x handle: x-resize (preferably should find the best match according to rotation)
@@ -98,13 +100,17 @@ Dragging the rotation handle rotates the corresponding element on the surface ar
 
 Dragging any of the ne, nw, se or sw handles resizes the element on the surface proportionally and the drawing element expands or reduces in size between the handle that is dragged and the diagonally opposite handle which should not move.
 
-Dragging any of the n, s, e and w handles should resize the element respectively on the n-s or w-e axis between the handle that is dragged and the opposite handle which should not move.
+Dragging any of the n, s, e and w handles resizes the element respectively on the n-s or w-e axis between the handle that is dragged and the opposite handle which should not move.
 
-Any selection should update the toolbar with the formatting configuration of the selected element (stroke, fill and font). When not set, kendo UI default options should apply (be careful they are not the same for path and text).
+Any selection should update the toolbar with the formatting configuration of the selected element (fill, font, opacity and stroke). When not set, kendo UI default options should apply (be careful they are not the same for path, image and text).
 
 Note that the handle box (including handles) should be translated (moved), scaled (resized) and rotated with the corresponding element. In particular we do not want't the behavior of https://www.autodraw.com/ where the handle box does not rotate with the corresponding element.
 
 Such interactions are well known and can be experienced on many web sites including Google Docs slide presentations. The only difference is we want the corner (nw, sw, ne, se) handles to resize elements proportionally as in http://zwibbler.com/ where as the other handles (n, s, e, w) allow resizing without keeping proportions.
+
+Note that translation (already done) and rotation are very easy to implement. Resizing of rotated elements is the complicated part:
+
+![Vector Drawing Resizing](https://raw.githubusercontent.com/kidoju/Kidoju-Widgets/master/test/samples/move-resize-rotate.png)
 
 ### Pen tool
 
